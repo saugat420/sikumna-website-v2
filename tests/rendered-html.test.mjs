@@ -23,7 +23,26 @@ const routeMatrix = [
   "/ai-marketing-masterclass", "/ai-marketing-masterclass/thank-you", "/ai-marketing-masterclass/thanks", "/stories", "/about",
   "/help-center", "/faq", "/refund-policy", "/terms", "/privacy-policy",
   "/events/ai-marketing-masterclass", "/events/english-fluency-workshop",
+  "/robots.txt",
 ];
+
+test("serves a crawler-safe robots.txt", async () => {
+  const response = await render("/robots.txt", { accept: "text/plain" });
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /^text\/plain\b/i);
+
+  const content = await response.text();
+  assert.match(content, /User-Agent: \*/i);
+  assert.match(content, /Allow: \//);
+  assert.match(content, /Allow: \/_next\/static\//);
+  assert.match(content, /Allow: \/_next\/image/);
+  assert.match(content, /Disallow: \/api\//);
+  assert.match(content, /Disallow: \/admin\//);
+  assert.match(content, /Disallow: \/internal\//);
+  assert.match(content, /Disallow: \/__debug/);
+  assert.doesNotMatch(content, /Disallow:\s*\/\s*$/m);
+  assert.doesNotMatch(content, /Disallow:\s*\/(?:programs|free-masterclasses|stories|about|blog)/);
+});
 
 test("server-renders the complete Sikumna homepage", async () => {
   const response = await render();
