@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import HomeClient from "./HomeClient";
 
 export const metadata: Metadata = {
-  title: "Sikumna Nepal | Practical Digital Marketing Course Nepal",
+  title: "Sikumna Nepal | Learn Skills That Matter for Real Life",
   description:
-    "Build practical skills for work and life with Sikumna Nepal. Discover a digital marketing course in Nepal for learners at home and Nepalese living abroad.",
+    "Learn skills that matter with practical education for real life. Sikumna Nepal helps people in Nepal and Nepalese abroad grow professionally and personally.",
 };
 
 export default function Home() {
