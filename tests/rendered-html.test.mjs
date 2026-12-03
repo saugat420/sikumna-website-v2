@@ -87,7 +87,7 @@ test("server-renders the complete Sikumna homepage", async () => {
 
   const html = await response.text();
   assert.match(html, /Sikumna Nepal \| Learn Skills That Matter for Real Life/);
-  assert.match(html, /Learn skills that matter with practical education for real life\. Sikumna Nepal helps people in Nepal and Nepalese abroad grow professionally and personally\./);
+  assert.match(html, /Practical live mentorship, expert-led programs and free masterclasses designed to help you build skills you can use in your career, business and everyday life\./);
   assert.match(html, /Learn skills that/);
   assert.match(html, /A skill for your next chapter/);
   assert.match(html, /Start learning for free/);
