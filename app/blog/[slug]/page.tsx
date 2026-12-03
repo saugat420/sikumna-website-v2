@@ -6,6 +6,7 @@ import { Badge, Container } from "@/app/components/DesignSystem";
 import SiteFooter from "@/app/components/SiteFooter";
 import SiteHeader from "@/app/components/SiteHeader";
 import Link from "@/app/components/SafeLink";
+import BlogArticleContent from "../BlogArticleContent";
 import styles from "../blog.module.css";
 
 export function generateStaticParams() {
@@ -38,11 +39,6 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/blog">Blog</Link><span aria-hidden="true">/</span><span>{article.title}</span></nav>
     <header className={styles.articleHeader}><Badge>Sikumna Blog</Badge><h1>{article.title}</h1><p>{article.description}</p><div className={styles.articleMeta}><span>By {article.author}</span><span><time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time></span></div></header>
     <div className={styles.heroImage}><Image src={article.featuredImage} alt={article.featuredImageAlt} fill priority sizes="(max-width: 920px) 100vw, 880px" /></div>
-    <article className={styles.articleBody}>{article.content.map((block, index) => {
-      if (block.type === "heading") return <h2 key={index}>{block.text}</h2>;
-      if (block.type === "list") return <ul key={index}>{block.items.map((item) => <li key={item}>{item}</li>)}</ul>;
-      if (block.type === "quote") return <blockquote key={index}>{block.text}</blockquote>;
-      return <p key={index}>{block.text}</p>;
-    })}</article>
+    <article className={styles.articleBody}><BlogArticleContent content={article.content} /></article>
   </Container></main><SiteFooter /></>;
 }

@@ -20,7 +20,7 @@ const routeMatrix = [
   "/free-masterclasses", "/free-masterclasses/freelancing-101", "/free-masterclasses/seo-masterclass",
   "/free-masterclasses/ecommerce-masterclass", "/free-masterclasses/client-acquisition-masterclass",
   "/free-masterclasses/freelancing-to-agency-blueprint", "/free-courses/digital-marketing", "/free-dm-course", "/free-dm-course/thank-you",
-  "/ai-marketing-masterclass", "/ai-marketing-masterclass/thank-you", "/ai-marketing-masterclass/thanks", "/blog", "/stories", "/about",
+  "/ai-marketing-masterclass", "/ai-marketing-masterclass/thank-you", "/ai-marketing-masterclass/thanks", "/blog", "/blog/free-digital-marketing-course-in-nepal", "/stories", "/about",
   "/help-center", "/faq", "/refund-policy", "/terms", "/privacy-policy",
   "/events/ai-marketing-masterclass", "/events/english-fluency-workshop",
   "/robots.txt", "/sitemap.xml",
@@ -58,6 +58,7 @@ test("serves a complete canonical XML sitemap", async () => {
     "https://sikumna.com/",
     "https://sikumna.com/programs",
     "https://sikumna.com/blog",
+    "https://sikumna.com/blog/free-digital-marketing-course-in-nepal",
     "https://sikumna.com/programs/digital-marketing",
     "https://sikumna.com/programs/ai-powered-digital-marketing",
     "https://sikumna.com/programs/personal-branding",
@@ -81,25 +82,37 @@ test("serves a complete canonical XML sitemap", async () => {
   assert.doesNotMatch(content, /localhost|\/api\/|\/thank-you|\/thanks|\/experts/);
 });
 
-test("renders an honest, SEO-ready blog system without fake articles", async () => {
-  const [response, missingArticle, articleData, publishingGuide] = await Promise.all([
+test("publishes the approved article through the reusable SEO-ready blog system", async () => {
+  const [response, articleResponse, missingArticle, articleData, publishingGuide] = await Promise.all([
     render("/blog"),
+    render("/blog/free-digital-marketing-course-in-nepal"),
     render("/blog/not-a-real-article"),
     readFile(new URL("../data/blogArticles.ts", import.meta.url), "utf8"),
     readFile(new URL("../docs/BLOG_PUBLISHING.md", import.meta.url), "utf8"),
   ]);
   assert.equal(response.status, 200);
+  assert.equal(articleResponse.status, 200);
   assert.equal(missingArticle.status, 404);
-  const html = await response.text();
+  const [html, article] = await Promise.all([response.text(), articleResponse.text()]);
   assert.match(html, /Practical Learning Blog \| Sikumna Nepal/);
-  assert.match(html, /Ideas You Can Put Into Practice/);
-  assert.match(html, /Useful articles are on the way/);
-  assert.match(html, /href="\/blog"[^>]*>Blog<\/a>/);
-  assert.doesNotMatch(html, /Lorem ipsum|Sample article|Demo post/i);
+  assert.match(html, /Free Digital Marketing Course in Nepal: Learn Digital Marketing in 30 Days/);
+  assert.match(html, /December 3, 2026/);
+  assert.match(html, /digital-marketing-course\.webp/);
+  assert.doesNotMatch(html, /Useful articles are on the way/);
+  assert.match(article, /Free Digital Marketing Course in Nepal \| Sikumna Nepal/);
+  assert.match(article, /Join Sikumna’s free 30-day digital marketing course in Nepal/);
+  assert.match(article, /rel="canonical" href="https:\/\/sikumna\.com\/blog\/free-digital-marketing-course-in-nepal"/);
+  assert.match(article, /By\s*(?:<!-- -->)?\s*Saugat Basnet/);
+  assert.match(article, /What Is Digital Marketing\?/);
+  assert.match(article, /What Makes This Free Digital Marketing Course Different\?/);
+  assert.match(article, /<table>/);
+  assert.match(article, /href="\/free-dm-course"/);
+  assert.match(article, /digital-marketing-course\.webp/);
+  assert.match(article, /30 Days\. Daily Video Lessons\. Practical Assignments\. Completely Free\./);
   assert.match(articleData, /seoTitle: string/);
   assert.match(articleData, /metaDescription: string/);
   assert.match(articleData, /featuredImage: string/);
-  assert.match(articleData, /content: BlogArticleBlock\[\]/);
+  assert.match(articleData, /content: string/);
   assert.match(publishingGuide, /automatically/);
 });
 

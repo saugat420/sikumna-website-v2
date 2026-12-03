@@ -186,6 +186,14 @@
   letter-spacing: -.035em;
 }
 
+.articleBody h3 {
+  margin: 34px 0 12px;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+
 .articleBody p {
   margin: 0 0 23px;
 }
@@ -197,6 +205,59 @@
 
 .articleBody li + li {
   margin-top: 9px;
+}
+
+.articleBody strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.articleBody a {
+  color: var(--primary);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.tableWrap {
+  margin: 31px 0 37px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-raised);
+}
+
+.tableWrap table {
+  width: 100%;
+  min-width: 660px;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.tableWrap th,
+.tableWrap td {
+  width: 50%;
+  padding: 17px 19px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tableWrap th {
+  color: var(--ink);
+  background: var(--primary-wash);
+  font-weight: 800;
+}
+
+.tableWrap th + th,
+.tableWrap td + td {
+  border-left: 1px solid var(--border);
+}
+
+.tableWrap tr:last-child td {
+  border-bottom: 0;
 }
 
 .articleBody blockquote {
@@ -225,4 +286,6 @@
   .articleHeader > p { font-size: 17px; }
   .articleBody { margin-top: 42px; font-size: 17px; }
   .articleBody h2 { font-size: 27px; }
+  .articleBody h3 { font-size: 22px; }
+  .tableWrap { margin-inline: -18px; border-radius: 10px; }
 }

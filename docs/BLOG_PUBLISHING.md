@@ -11,7 +11,7 @@ Ask Codex to add a new article to the `blogArticles` array with:
 - a unique `seoTitle` and `metaDescription`;
 - `published: true` when the article is ready;
 - optional `noIndex: true` when search engines should not index it;
-- article `content` made from paragraph, heading, list and quote blocks.
+- article `content` written in the supported Markdown format: H2/H3 headings, paragraphs, bold text, links, bullet lists and tables.
 
 Codex should also add the optimized featured image under `public/`, then run lint, both production builds, the route tests and a responsive visual check.
 
