@@ -1,0 +1,228 @@
+.content {
+  padding: 70px 0 var(--section-space);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+
+.cardImage {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--primary-wash);
+}
+
+.cardImage img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.cardBody {
+  padding: 25px;
+}
+
+.cardBody time,
+.articleMeta {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cardBody h2 {
+  margin: 13px 0 11px;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1.23;
+  letter-spacing: -.03em;
+}
+
+.cardBody p {
+  margin: 0;
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.cardBody > a:last-child {
+  display: inline-flex;
+  margin-top: 21px;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.empty {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 55px 42px;
+  border: 1px dashed color-mix(in srgb, var(--primary) 28%, var(--border));
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, var(--primary-wash), var(--surface-raised));
+  text-align: center;
+}
+
+.emptyIcon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 19px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  color: var(--primary);
+  background: var(--surface-raised);
+}
+
+.empty h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 29px;
+  letter-spacing: -.035em;
+}
+
+.empty p {
+  max-width: 540px;
+  margin: 13px auto 0;
+  color: var(--body);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.articlePage {
+  padding: 42px 0 var(--section-space);
+}
+
+.articleShell {
+  max-width: 880px;
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.breadcrumb a {
+  color: var(--primary);
+}
+
+.articleHeader {
+  padding: 58px 0 38px;
+}
+
+.articleHeader h1 {
+  max-width: 850px;
+  margin: 17px 0 15px;
+  color: var(--ink);
+  font-size: clamp(2.8rem, 5.5vw, 4.7rem);
+  line-height: 1.03;
+  letter-spacing: -.055em;
+}
+
+.articleHeader > p {
+  max-width: 750px;
+  margin: 0;
+  color: var(--body);
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.articleMeta {
+  margin-top: 22px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.articleMeta span + span::before {
+  margin-right: 10px;
+  content: "•";
+}
+
+.heroImage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--primary-wash);
+}
+
+.heroImage img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.articleBody {
+  max-width: 760px;
+  margin: 58px auto 0;
+  color: var(--body);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.articleBody h2 {
+  margin: 47px 0 15px;
+  color: var(--ink);
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.articleBody p {
+  margin: 0 0 23px;
+}
+
+.articleBody ul {
+  margin: 0 0 27px;
+  padding-left: 24px;
+}
+
+.articleBody li + li {
+  margin-top: 9px;
+}
+
+.articleBody blockquote {
+  margin: 35px 0;
+  padding: 6px 0 6px 24px;
+  border-left: 4px solid var(--primary);
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .content { padding-top: 48px; }
+  .grid { grid-template-columns: 1fr; }
+  .cardBody { padding: 22px; }
+  .empty { padding: 42px 24px; }
+  .empty h2 { font-size: 25px; }
+  .articlePage { padding-top: 32px; }
+  .articleHeader { padding: 42px 0 30px; }
+  .articleHeader h1 { font-size: 40px; }
+  .articleHeader > p { font-size: 17px; }
+  .articleBody { margin-top: 42px; font-size: 17px; }
+  .articleBody h2 { font-size: 27px; }
+}

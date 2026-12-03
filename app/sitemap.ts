@@ -8,6 +8,7 @@ const siteUrl = "https://sikumna.com";
 const publicRoutes = [
   "",
   "/programs",
+  "/blog",
   "/free-masterclasses",
   "/free-courses/digital-marketing",
   "/free-dm-course",

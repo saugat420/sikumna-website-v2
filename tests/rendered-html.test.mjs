@@ -20,7 +20,7 @@ const routeMatrix = [
   "/free-masterclasses", "/free-masterclasses/freelancing-101", "/free-masterclasses/seo-masterclass",
   "/free-masterclasses/ecommerce-masterclass", "/free-masterclasses/client-acquisition-masterclass",
   "/free-masterclasses/freelancing-to-agency-blueprint", "/free-courses/digital-marketing", "/free-dm-course", "/free-dm-course/thank-you",
-  "/ai-marketing-masterclass", "/ai-marketing-masterclass/thank-you", "/ai-marketing-masterclass/thanks", "/stories", "/about",
+  "/ai-marketing-masterclass", "/ai-marketing-masterclass/thank-you", "/ai-marketing-masterclass/thanks", "/blog", "/stories", "/about",
   "/help-center", "/faq", "/refund-policy", "/terms", "/privacy-policy",
   "/events/ai-marketing-masterclass", "/events/english-fluency-workshop",
   "/robots.txt", "/sitemap.xml",
@@ -57,6 +57,7 @@ test("serves a complete canonical XML sitemap", async () => {
   const expectedUrls = [
     "https://sikumna.com/",
     "https://sikumna.com/programs",
+    "https://sikumna.com/blog",
     "https://sikumna.com/programs/digital-marketing",
     "https://sikumna.com/programs/ai-powered-digital-marketing",
     "https://sikumna.com/programs/personal-branding",
@@ -78,6 +79,28 @@ test("serves a complete canonical XML sitemap", async () => {
   const urls = [...content.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   assert.equal(urls.length, new Set(urls).size, "sitemap URLs should be unique");
   assert.doesNotMatch(content, /localhost|\/api\/|\/thank-you|\/thanks|\/experts/);
+});
+
+test("renders an honest, SEO-ready blog system without fake articles", async () => {
+  const [response, missingArticle, articleData, publishingGuide] = await Promise.all([
+    render("/blog"),
+    render("/blog/not-a-real-article"),
+    readFile(new URL("../data/blogArticles.ts", import.meta.url), "utf8"),
+    readFile(new URL("../docs/BLOG_PUBLISHING.md", import.meta.url), "utf8"),
+  ]);
+  assert.equal(response.status, 200);
+  assert.equal(missingArticle.status, 404);
+  const html = await response.text();
+  assert.match(html, /Practical Learning Blog \| Sikumna Nepal/);
+  assert.match(html, /Ideas You Can Put Into Practice/);
+  assert.match(html, /Useful articles are on the way/);
+  assert.match(html, /href="\/blog"[^>]*>Blog<\/a>/);
+  assert.doesNotMatch(html, /Lorem ipsum|Sample article|Demo post/i);
+  assert.match(articleData, /seoTitle: string/);
+  assert.match(articleData, /metaDescription: string/);
+  assert.match(articleData, /featuredImage: string/);
+  assert.match(articleData, /content: BlogArticleBlock\[\]/);
+  assert.match(publishingGuide, /automatically/);
 });
 
 test("server-renders the complete Sikumna homepage", async () => {

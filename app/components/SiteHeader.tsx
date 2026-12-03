@@ -13,6 +13,7 @@ export default function SiteHeader({ variant = "default", ctaHref = "/events/ai-
   const links = [
     ["Programs", "/programs"],
     ["Free Learning", "/free-masterclasses"],
+    ["Blog", "/blog"],
     ["Stories", "/stories"],
     ["About", "/about"],
   ];
