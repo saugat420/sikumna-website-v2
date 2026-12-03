@@ -23,7 +23,7 @@ const routeMatrix = [
   "/ai-marketing-masterclass", "/ai-marketing-masterclass/thank-you", "/ai-marketing-masterclass/thanks", "/stories", "/about",
   "/help-center", "/faq", "/refund-policy", "/terms", "/privacy-policy",
   "/events/ai-marketing-masterclass", "/events/english-fluency-workshop",
-  "/robots.txt",
+  "/robots.txt", "/sitemap.xml",
 ];
 
 test("serves a crawler-safe robots.txt", async () => {
@@ -40,8 +40,44 @@ test("serves a crawler-safe robots.txt", async () => {
   assert.match(content, /Disallow: \/admin\//);
   assert.match(content, /Disallow: \/internal\//);
   assert.match(content, /Disallow: \/__debug/);
+  assert.match(content, /Sitemap: https:\/\/sikumna\.com\/sitemap\.xml/);
   assert.doesNotMatch(content, /Disallow:\s*\/\s*$/m);
   assert.doesNotMatch(content, /Disallow:\s*\/(?:programs|free-masterclasses|stories|about|blog)/);
+});
+
+test("serves a complete canonical XML sitemap", async () => {
+  const response = await render("/sitemap.xml", { accept: "application/xml" });
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /^(?:application|text)\/xml\b/i);
+
+  const content = await response.text();
+  assert.match(content, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+  assert.match(content, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+
+  const expectedUrls = [
+    "https://sikumna.com/",
+    "https://sikumna.com/programs",
+    "https://sikumna.com/programs/digital-marketing",
+    "https://sikumna.com/programs/ai-powered-digital-marketing",
+    "https://sikumna.com/programs/personal-branding",
+    "https://sikumna.com/programs/communication",
+    "https://sikumna.com/programs/personal-finance",
+    "https://sikumna.com/programs/english-fluency",
+    "https://sikumna.com/free-masterclasses",
+    "https://sikumna.com/free-masterclasses/freelancing-101",
+    "https://sikumna.com/free-masterclasses/client-acquisition-masterclass",
+    "https://sikumna.com/free-masterclasses/freelancing-to-agency-blueprint",
+    "https://sikumna.com/free-masterclasses/ecommerce-masterclass",
+    "https://sikumna.com/free-masterclasses/seo-masterclass",
+    "https://sikumna.com/free-courses/digital-marketing",
+    "https://sikumna.com/free-dm-course",
+    "https://sikumna.com/ai-marketing-masterclass",
+  ];
+  expectedUrls.forEach((url) => assert.match(content, new RegExp(`<loc>${url}</loc>`)));
+
+  const urls = [...content.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.equal(urls.length, new Set(urls).size, "sitemap URLs should be unique");
+  assert.doesNotMatch(content, /localhost|\/api\/|\/thank-you|\/thanks|\/experts/);
 });
 
 test("server-renders the complete Sikumna homepage", async () => {

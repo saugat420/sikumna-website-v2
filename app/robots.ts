@@ -15,5 +15,6 @@ export default function robots(): MetadataRoute.Robots {
         "/free-dm-course/thank-you",
       ],
     },
+    sitemap: "https://sikumna.com/sitemap.xml",
   };
 }
