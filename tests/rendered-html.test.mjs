@@ -225,6 +225,36 @@ test("renders the redesigned mission-led About page", async () => {
   assert.match(html, /Switch to dark mode/);
 });
 
+test("loads one consent-aware GA4 container globally", async () => {
+  const [layoutSource, analyticsSource, configSource] = await Promise.all([
+    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/components/GoogleAnalytics.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../lib/analytics.ts", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(layoutSource, /<GoogleAnalytics \/>/);
+  assert.match(layoutSource, /analytics_storage:'denied'/);
+  assert.match(analyticsSource, /googletagmanager\.com\/gtm\.js/);
+  assert.match(analyticsSource, /script\.async = true/);
+  assert.match(analyticsSource, /document\.head\.appendChild\(script\)/);
+  assert.match(analyticsSource, /send_page_view: false/);
+  assert.match(analyticsSource, /globalPrivacyControl/);
+  assert.match(analyticsSource, /doNotTrack/);
+  assert.match(analyticsSource, /localStorage/);
+  assert.match(analyticsSource, /usePathname/);
+  assert.match(analyticsSource, /"event", "page_view"/);
+  assert.match(analyticsSource, /send_to: GA_MEASUREMENT_ID/);
+  assert.match(analyticsSource, /prerenderingchange/);
+  assert.match(analyticsSource, /activationStart/);
+  assert.match(analyticsSource, /pagereveal/);
+  assert.match(analyticsSource, /handleInternalLink/);
+  assert.match(analyticsSource, /popstate/);
+  assert.match(configSource, /G-H32XSXXZE3/);
+  assert.match(configSource, /GTM-5LPNHGMV/);
+  assert.equal((configSource.match(/G-H32XSXXZE3/g) ?? []).length, 1);
+  assert.equal((configSource.match(/GTM-5LPNHGMV/g) ?? []).length, 1);
+});
+
 test("every rendered internal link resolves to a real route or section", async () => {
   const pages = await Promise.all(routeMatrix.map(async (path) => ({ path, html: await (await render(path)).text() })));
   const hrefs = new Set();
