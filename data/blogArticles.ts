@@ -48,12 +48,14 @@ Some of the major areas of digital marketing include:
 
 - Social Media Marketing
 - Content Marketing
-- Search Engine Optimization (SEO)
+- [Search Engine Optimization (SEO)](/free-masterclasses/seo-masterclass)
 - Facebook and Instagram Advertising
 - Email Marketing
 - Lead Generation
 - Website and Landing Page Marketing
 - Digital Marketing Analytics
+
+For platform-specific learning, you can also explore official resources from [Google Skillshop](https://skillshop.withgoogle.com/) and [Meta Blueprint](https://www.facebook.com/business/learn).
 
 For example, imagine you own a clothing store in Kathmandu. Instead of relying only on customers who walk into your store, you can create engaging Instagram content, run Facebook advertisements and generate inquiries from potential customers across Nepal.
 
@@ -202,6 +204,8 @@ Both options can serve different purposes.
 If you are completely new to digital marketing, starting with a practical free course can help you understand the field before deciding whether to invest in advanced training.
 
 The most important factor is not how much you pay for a course, but how effectively you learn and implement what is being taught.
+
+If you later want guided practice and live support, explore Sikumna's [Digital Marketing live cohort program](/programs/digital-marketing).
 
 ## How to Choose the Right Digital Marketing Course in Nepal
 

@@ -35,7 +35,23 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
   const article = getBlogArticle((await params).slug);
   if (!article) notFound();
 
-  return <><SiteHeader /><main className={styles.articlePage}><Container className={styles.articleShell}>
+  const canonicalUrl = `https://sikumna.com/blog/${article.slug}`;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: article.title,
+    description: article.metaDescription,
+    image: `https://sikumna.com${article.featuredImage}`,
+    author: { "@type": "Person", name: article.author },
+    publisher: { "@type": "Organization", name: "Sikumna Nepal", url: "https://sikumna.com" },
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt ?? article.publishedAt,
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+    inLanguage: "en",
+    isAccessibleForFree: true,
+  };
+
+  return <><SiteHeader /><main className={styles.articlePage}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }} /><Container className={styles.articleShell}>
     <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/blog">Blog</Link><span aria-hidden="true">/</span><span>{article.title}</span></nav>
     <header className={styles.articleHeader}><Badge>Sikumna Blog</Badge><h1>{article.title}</h1><p>{article.description}</p><div className={styles.articleMeta}><span>By {article.author}</span><span><time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time></span></div></header>
     <div className={styles.heroImage}><Image src={article.featuredImage} alt={article.featuredImageAlt} fill priority sizes="(max-width: 920px) 100vw, 880px" /></div>

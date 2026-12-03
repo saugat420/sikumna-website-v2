@@ -107,6 +107,13 @@ test("publishes the approved article through the reusable SEO-ready blog system"
   assert.match(article, /What Makes This Free Digital Marketing Course Different\?/);
   assert.match(article, /<table>/);
   assert.match(article, /href="\/free-dm-course"/);
+  assert.match(article, /href="\/free-masterclasses\/seo-masterclass"/);
+  assert.match(article, /href="\/programs\/digital-marketing"/);
+  assert.match(article, /href="https:\/\/skillshop\.withgoogle\.com\/"/);
+  assert.match(article, /href="https:\/\/www\.facebook\.com\/business\/learn"/);
+  assert.match(article, /application\/ld\+json/);
+  assert.match(article, /"@type":"BlogPosting"/);
+  assert.match(article, /"mainEntityOfPage"/);
   assert.match(article, /digital-marketing-course\.webp/);
   assert.match(article, /30 Days\. Daily Video Lessons\. Practical Assignments\. Completely Free\./);
   assert.match(articleData, /seoTitle: string/);
