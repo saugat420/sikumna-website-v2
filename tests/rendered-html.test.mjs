@@ -86,7 +86,8 @@ test("server-renders the complete Sikumna homepage", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /Sikumna Nepal \| Learn Skills That Matter/);
+  assert.match(html, /Sikumna Nepal \| Practical Digital Marketing Course Nepal/);
+  assert.match(html, /Build practical skills for work and life with Sikumna Nepal\. Discover a digital marketing course in Nepal for learners at home and Nepalese living abroad\./);
   assert.match(html, /Learn skills that/);
   assert.match(html, /A skill for your next chapter/);
   assert.match(html, /Start learning for free/);
