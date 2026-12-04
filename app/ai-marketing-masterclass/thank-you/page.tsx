@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "You’re Registered | AI Marketing Masterclass | Sikumna Nepal",
   description: "Complete your AI Marketing Masterclass registration and receive your live-session reminders.",
   alternates: { canonical: "/ai-marketing-masterclass/thank-you" },
+  robots: { index: false, follow: false },
 };
 
 export default function AiMarketingMasterclassThankYouPage() {

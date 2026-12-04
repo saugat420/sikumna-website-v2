@@ -8,7 +8,7 @@ import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 
 export function generateStaticParams() { return masterclasses.map(({ slug }) => ({ slug })); }
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const item = getMasterclass((await params).slug); if (!item) return {}; return { title: `${item.title} | Free Sikumna Masterclass`, description: item.description, alternates: { canonical: `/free-masterclasses/${item.slug}` }, openGraph: { title: item.title, description: item.description, images: [{ url: item.thumbnail }] }, twitter: { card: "summary_large_image", title: item.title, description: item.description, images: [item.thumbnail] } }; }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const item = getMasterclass((await params).slug); if (!item) return {}; const description = `${item.summary} Watch this free Sikumna Nepal masterclass online.`; return { title: `${item.title} | Free Sikumna Masterclass`, description, alternates: { canonical: `/free-masterclasses/${item.slug}` }, openGraph: { title: item.title, description, images: [{ url: item.thumbnail }] }, twitter: { card: "summary_large_image", title: item.title, description, images: [item.thumbnail] } }; }
 export default async function MasterclassPage({ params }: { params: Promise<{ slug: string }> }) {
   const item = getMasterclass((await params).slug); if (!item) notFound();
   const related = masterclasses.filter((candidate) => candidate.slug !== item.slug).slice(0, 3);

@@ -19,12 +19,13 @@ function ProgramCard({ program }: { program: Program }) {
   </article>;
 }
 
-export default function ProgramDirectory({ showIntro = true }: { showIntro?: boolean }) {
+export default function ProgramDirectory({ showIntro = true, headingLevel = "h2" }: { showIntro?: boolean; headingLevel?: "h1" | "h2" }) {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All programs");
   const [query, setQuery] = useState("");
   const visible = useMemo(() => programs.filter((program) => (filter === "All programs" || program.category === filter) && `${program.title} ${program.description} ${program.category}`.toLowerCase().includes(query.toLowerCase().trim())), [filter, query]);
+  const Heading = headingLevel;
   return <div className="program-directory">
-    {showIntro && <div className="program-directory-heading"><div><span className="program-kicker">Learn together. Move forward.</span><h2>A skill for your next chapter.</h2><p>Choose what you want to get better at. Our paid programs are live cohorts, so you learn with people—not on your own.</p></div><strong>100% live cohort programs <ArrowUpRight size={20} /></strong></div>}
+    {showIntro && <div className="program-directory-heading"><div><span className="program-kicker">Learn together. Move forward.</span><Heading>A skill for your next chapter.</Heading><p>Choose what you want to get better at. Our paid programs are live cohorts, so you learn with people—not on your own.</p></div><strong>100% live cohort programs <ArrowUpRight size={20} /></strong></div>}
     <div className="program-tools"><div className="program-filters" aria-label="Filter programs">{filters.map((item) => <button type="button" key={item} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}</div><label><span className="sr-only">Search programs</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search a skill…" /></label></div>
     {visible.length ? <div className="cohort-grid">{visible.map((program) => <ProgramCard program={program} key={program.slug} />)}</div> : <p className="program-empty">No programs match that search yet.</p>}
     <p className="program-note">Cohort dates, duration and fees will be added when each program opens.</p>

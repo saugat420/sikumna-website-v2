@@ -20,7 +20,7 @@ const routeMatrix = [
   "/free-masterclasses", "/free-masterclasses/freelancing-101", "/free-masterclasses/seo-masterclass",
   "/free-masterclasses/ecommerce-masterclass", "/free-masterclasses/client-acquisition-masterclass",
   "/free-masterclasses/freelancing-to-agency-blueprint", "/free-courses/digital-marketing", "/free-dm-course", "/free-dm-course/thank-you",
-  "/ai-marketing-masterclass", "/ai-marketing-masterclass/thank-you", "/ai-marketing-masterclass/thanks", "/blog", "/blog/free-digital-marketing-course-in-nepal", "/stories", "/about",
+  "/ai-marketing-masterclass", "/ai-marketing-masterclass/thank-you", "/blog", "/blog/free-digital-marketing-course-in-nepal", "/stories", "/about",
   "/help-center", "/faq", "/refund-policy", "/terms", "/privacy-policy",
   "/events/ai-marketing-masterclass", "/events/english-fluency-workshop",
   "/robots.txt", "/sitemap.xml",
@@ -43,6 +43,7 @@ test("serves a crawler-safe robots.txt", async () => {
   assert.match(content, /Sitemap: https:\/\/sikumna\.com\/sitemap\.xml/);
   assert.doesNotMatch(content, /Disallow:\s*\/\s*$/m);
   assert.doesNotMatch(content, /Disallow:\s*\/(?:programs|free-masterclasses|stories|about|blog)/);
+  assert.doesNotMatch(content, /Disallow:.*(?:thank-you|thanks)/);
 });
 
 test("serves a complete canonical XML sitemap", async () => {
@@ -256,8 +257,9 @@ test("renders and connects the AI Marketing Masterclass registration journey", a
   ]);
   assert.equal(landingResponse.status, 200);
   assert.equal(thanksResponse.status, 200);
-  assert.equal(aliasResponse.status, 200);
-  const [landing, thanks, alias] = await Promise.all([landingResponse.text(), thanksResponse.text(), aliasResponse.text()]);
+  assert.equal(aliasResponse.status, 308);
+  assert.equal(aliasResponse.headers.get("location"), "/ai-marketing-masterclass/thank-you");
+  const [landing, thanks] = await Promise.all([landingResponse.text(), thanksResponse.text()]);
   assert.match(landing, /Learn AI Marketing From Scratch/);
   assert.match(landing, /14th Dec at 8 PM/);
   assert.match(landing, /What you’ll learn in the masterclass/);
@@ -272,7 +274,7 @@ test("renders and connects the AI Marketing Masterclass registration journey", a
   assert.match(thanks, /Complete Zoom Registration/);
   assert.match(thanks, /Join WhatsApp Group/);
   assert.match(thanks, /1193138612/);
-  assert.match(alias, /You’re registered/);
+  assert.match(thanks, /<meta name="robots" content="noindex, nofollow"/);
   assert.match(formSource, /fetch\("\/api\/flodesk\/ai-marketing-masterclass"/);
   assert.match(formSource, /window\.location\.assign\(new URL\("\/ai-marketing-masterclass\/thank-you"/);
   assert.doesNotMatch(formSource, /Sparkles/);
@@ -519,7 +521,28 @@ test("keeps the shared design system, assets, and responsive implementation in p
     access(new URL("../public/generated/events/ai-marketing-masterclass-hero.webp", import.meta.url)),
     access(new URL("../public/generated/events/english-fluency-workshop-hero.webp", import.meta.url)),
     access(new URL("../public/og.png", import.meta.url)),
+    access(new URL("../public/og.jpg", import.meta.url)),
   ]);
+});
+
+test("publishes accurate technical SEO signals and structured data", async () => {
+  const [homeResponse, programsResponse, programResponse, courseResponse, freeThanksResponse] = await Promise.all([
+    render("/"),
+    render("/programs"),
+    render("/programs/digital-marketing"),
+    render("/free-courses/digital-marketing"),
+    render("/free-dm-course/thank-you"),
+  ]);
+  const [home, programs, program, course, freeThanks] = await Promise.all([
+    homeResponse.text(), programsResponse.text(), programResponse.text(), courseResponse.text(), freeThanksResponse.text(),
+  ]);
+  assert.match(home, /"@type":"Organization"/);
+  assert.match(home, /"@type":"WebSite"/);
+  assert.match(home, /og\.jpg/);
+  assert.match(programs, /<h1[^>]*>A skill for your next chapter\.<\/h1>/);
+  assert.match(program, /"@type":"Course"/);
+  assert.match(course, /"isAccessibleForFree":true/);
+  assert.match(freeThanks, /<meta name="robots" content="noindex, nofollow"/);
 });
 
 test("keeps recorded learning public and removes learner authentication", async () => {

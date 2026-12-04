@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "You’re In! | Free Digital Marketing Course | Sikumna Nepal",
   description: "Welcome to Sikumna Nepal’s free 30-day digital marketing course.",
   alternates: { canonical: "/free-dm-course/thank-you" },
+  robots: { index: false, follow: false },
 };
 
 export default function FreeDmCourseThankYouPage() {
