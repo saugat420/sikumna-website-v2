@@ -293,6 +293,12 @@ test("every route in the complete route matrix renders", async () => {
   assert.equal(removedExperts.status, 404);
 });
 
+test("redirects AMM resources to the shared Google Doc", async () => {
+  const response = await render("/amm-resources");
+  assert.equal(response.status, 307);
+  assert.equal(response.headers.get("location"), "https://docs.google.com/document/d/1MpRQoNeBITDw5bRFXEeUywcGYaNrXngzEnvXS1TsDjs/edit?tab=t.ptbws68o9v4e");
+});
+
 test("renders the requested support content and removes unfinished footer items", async () => {
   const [privacy, refund, help, faq, terms, home] = await Promise.all([
     render("/privacy-policy"), render("/refund-policy"), render("/help-center"),
