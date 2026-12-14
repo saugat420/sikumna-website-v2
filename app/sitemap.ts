@@ -22,6 +22,7 @@ const publicRoutes = [
   "/refund-policy",
   "/terms",
   "/privacy-policy",
+  "/edit-with-claude-workflow",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
