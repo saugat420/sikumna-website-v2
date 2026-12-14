@@ -23,6 +23,7 @@ const routeMatrix = [
   "/ai-marketing-masterclass", "/ai-marketing-masterclass/thank-you", "/blog", "/blog/free-digital-marketing-course-in-nepal", "/stories", "/about",
   "/help-center", "/faq", "/refund-policy", "/terms", "/privacy-policy",
   "/events/ai-marketing-masterclass", "/events/english-fluency-workshop",
+  "/payment-aml", "/payment-sen", "/payment-ucap",
   "/robots.txt", "/sitemap.xml",
 ];
 
@@ -75,6 +76,9 @@ test("serves a complete canonical XML sitemap", async () => {
     "https://sikumna.com/free-courses/digital-marketing",
     "https://sikumna.com/free-dm-course",
     "https://sikumna.com/ai-marketing-masterclass",
+    "https://sikumna.com/payment-aml",
+    "https://sikumna.com/payment-sen",
+    "https://sikumna.com/payment-ucap",
   ];
   expectedUrls.forEach((url) => assert.match(content, new RegExp(`<loc>${url}</loc>`)));
 
@@ -168,6 +172,31 @@ test("renders both event registration landing pages", async () => {
   assert.match(englishHtml, /A live learning journey/);
   assert.match(englishHtml, /Frequently asked questions/);
   assert.doesNotMatch(englishHtml, /\/og\.png/);
+});
+
+test("renders the three redesigned payment journeys and their short links", async () => {
+  const [amlResponse, senResponse, ucapResponse, aiShortcut, senShortcut, ucapShortcut] = await Promise.all([
+    render("/payment-aml"), render("/payment-sen"), render("/payment-ucap"),
+    render("/ai"), render("/sen"), render("/ucap"),
+  ]);
+
+  [amlResponse, senResponse, ucapResponse].forEach((response) => assert.equal(response.status, 200));
+  const [aml, sen, ucap] = await Promise.all([amlResponse.text(), senResponse.text(), ucapResponse.text()]);
+  assert.match(aml, /AI Marketing Launchpad/);
+  assert.match(aml, /Rs 19,999/);
+  assert.match(aml, /9818268586/);
+  assert.match(sen, /English Fluency Launchpad/);
+  assert.match(sen, /Rs 9,999/);
+  assert.match(ucap, /U\.S\. Client Accelerator/);
+  assert.match(ucap, /04001040255516/);
+  assert.match(ucap, /RAJU B\.P\.O\. SOLUTIONS PVT LTD/);
+
+  assert.equal(aiShortcut.status, 307);
+  assert.equal(aiShortcut.headers.get("location"), "/payment-aml");
+  assert.equal(senShortcut.status, 307);
+  assert.equal(senShortcut.headers.get("location"), "/payment-sen");
+  assert.equal(ucapShortcut.status, 307);
+  assert.equal(ucapShortcut.headers.get("location"), "/payment-ucap");
 });
 
 test("renders the structured learning and program journeys without account gates", async () => {

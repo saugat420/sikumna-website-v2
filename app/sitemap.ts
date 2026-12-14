@@ -23,6 +23,9 @@ const publicRoutes = [
   "/terms",
   "/privacy-policy",
   "/edit-with-claude-workflow",
+  "/payment-aml",
+  "/payment-sen",
+  "/payment-ucap",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
