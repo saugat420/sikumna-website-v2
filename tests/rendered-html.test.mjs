@@ -128,6 +128,32 @@ test("publishes the approved article through the reusable SEO-ready blog system"
   assert.match(publishingGuide, /automatically/);
 });
 
+test("renders the reusable editorial blog system with accessible FAQs and navigation", async () => {
+  const [listingResponse, articleResponse, styles, articleSource] = await Promise.all([
+    render("/blog"),
+    render("/blog/free-digital-marketing-course-in-nepal"),
+    readFile(new URL("../app/blog/blog.module.css", import.meta.url), "utf8"),
+    readFile(new URL("../app/blog/BlogArticleContent.tsx", import.meta.url), "utf8"),
+  ]);
+  const [listing, article] = await Promise.all([listingResponse.text(), articleResponse.text()]);
+
+  assert.equal((listing.match(/<h1\b/g) ?? []).length, 1);
+  assert.equal((article.match(/<h1\b/g) ?? []).length, 1);
+  assert.match(listing, /Digital Marketing/);
+  assert.match(listing, /min read/);
+  assert.match(article, /In this article/);
+  assert.match(article, /id="what-is-digital-marketing"/);
+  assert.match(article, /<details/);
+  assert.match(article, /Is there a free digital marketing course in Nepal\?/);
+  assert.match(article, /"@type":"FAQPage"/);
+  assert.match(article, /Copy link/);
+  assert.match(article, /Written by/);
+  assert.match(styles, /\.listingHero h1\{[^}]*font-size:38px/);
+  assert.match(styles, /\.articleHeader h1\{[^}]*font-size:36px/);
+  assert.match(styles, /@media\(max-width:700px\)[\s\S]*\.articleHeader h1\{font-size:28px/);
+  assert.match(articleSource, /BlogFaqAccordion/);
+});
+
 test("server-renders the complete Sikumna homepage", async () => {
   const response = await render();
   assert.equal(response.status, 200);

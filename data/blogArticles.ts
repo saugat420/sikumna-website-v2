@@ -1,5 +1,6 @@
 export type BlogArticle = {
   slug: string;
+  category: string;
   title: string;
   description: string;
   featuredImage: string;
@@ -19,6 +20,7 @@ export type BlogArticle = {
 export const blogArticles: BlogArticle[] = [
   {
     slug: "free-digital-marketing-course-in-nepal",
+    category: "Digital Marketing",
     title: "Free Digital Marketing Course in Nepal: Learn Digital Marketing in 30 Days",
     description: "Learn digital marketing from scratch in 30 days with free daily video lessons and practical assignments you can complete from anywhere.",
     featuredImage: "/content/courses/digital-marketing-course.webp",
