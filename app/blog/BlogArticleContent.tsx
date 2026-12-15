@@ -118,7 +118,7 @@ export default function BlogArticleContent({ content }: { content: string }) {
     const paragraphText = paragraph.join(" ");
     const isCta = /^\[\*\*.+\*\*\]\([^)]+\)$/.test(paragraphText);
     blocks.push(isCta
-      ? <aside className={styles.inlineCta} key={`cta-${index}`}><span>Ready to take the next step?</span>{renderBlogInline(paragraphText)}</aside>
+      ? <aside className={styles.inlineCta} key={`cta-${index}`}><span>Ready to take the next step?</span>{renderBlogInline(paragraphText, { color: "#fff" })}</aside>
       : <p key={`paragraph-${index}`}>{renderBlogInline(paragraphText)}</p>);
   }
 
