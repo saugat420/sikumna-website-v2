@@ -148,7 +148,7 @@ test("renders the reusable editorial blog system with accessible FAQs and naviga
   assert.match(article, /"@type":"FAQPage"/);
   assert.match(article, /Copy link/);
   assert.match(article, /Written by/);
-  assert.match(article, /style="color:#fff"[^>]*>.*Join the 30-Day Free Digital Marketing Course Now/s);
+  assert.match(article, /style="color:#fff"[^>]*><strong style="color:#fff">Join the 30-Day Free Digital Marketing Course Now<\/strong>/);
   assert.match(styles, /\.listingHero h1\{[^}]*font-size:38px/);
   assert.match(styles, /\.articleHeader h1\{[^}]*font-size:36px/);
   assert.match(styles, /@media\(max-width:700px\)[\s\S]*\.articleHeader h1\{font-size:28px/);

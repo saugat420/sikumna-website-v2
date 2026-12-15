@@ -12,7 +12,7 @@ export function renderBlogInline(value: string, linkStyle?: CSSProperties): Reac
     const token = match[0];
 
     if (token.startsWith("**")) {
-      nodes.push(<strong key={`${match.index}-strong`}>{renderBlogInline(token.slice(2, -2), linkStyle)}</strong>);
+      nodes.push(<strong key={`${match.index}-strong`} style={linkStyle}>{renderBlogInline(token.slice(2, -2), linkStyle)}</strong>);
     } else {
       const link = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
       if (link) {
