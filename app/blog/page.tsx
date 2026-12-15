@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BookOpen } from "lucide-react";
 import { getPublishedBlogArticles } from "@/data/blogArticles";
 import { Container } from "@/app/components/DesignSystem";
+import InnerPageHero from "@/app/components/InnerPageHero";
 import SiteFooter from "@/app/components/SiteFooter";
 import SiteHeader from "@/app/components/SiteHeader";
 import Link from "@/app/components/SafeLink";
@@ -30,9 +31,7 @@ export default function BlogPage() {
   }));
 
   return <><SiteHeader /><main className={styles.blogPage}>
-    <section className={styles.listingHero}>
-      <Container><span>Sikumna Blog</span><h1>Practical ideas for learning and growth</h1><p>Clear, useful guides to help you build skills for your career, business and everyday life.</p></Container>
-    </section>
+    <InnerPageHero eyebrow="Sikumna Blog" title="Practical ideas for learning and growth" description="Clear, useful guides to help you build skills for your career, business and everyday life." />
     <Container className={styles.content}>
       {articles.length > 0 ? <BlogCollection articles={previews} /> : <section className={styles.empty} aria-labelledby="blog-empty-title"><span className={styles.emptyIcon}><BookOpen aria-hidden="true" /></span><h2 id="blog-empty-title">Useful articles are on the way.</h2><p>We’re preparing practical guides worth your time. Until then, explore our free learning resources and start building a useful skill today.</p><Link className="ds-button ds-button-primary" href="/free-masterclasses">Explore Free Learning</Link></section>}
     </Container>
