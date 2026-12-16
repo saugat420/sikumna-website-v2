@@ -29,7 +29,7 @@ export default function AiMarketingMasterclassPage() {
         <div className={courseStyles.container}>
           <div className={courseStyles.heroGrid}>
             <div className={courseStyles.heroCopy}>
-              <span className={`${courseStyles.eyebrow} ${styles.liveDate}`}><CalendarClock size={16} /> Live • 14th Dec at 8 PM</span>
+              <span className={`${courseStyles.eyebrow} ${styles.liveDate}`}><CalendarClock size={16} /> Live • 20th December at 8 PM</span>
               <h1>Learn AI Marketing From Scratch in <em>90 Minutes.</em></h1>
               <p>See how AI can help you create content, write ads and emails, plan landing pages and start building a practical freelance skill—even if you’re a complete beginner.</p>
               <div className={courseStyles.pills}><span><Check size={15} /> Free live session</span><span><Check size={15} /> Beginner friendly</span><span><Check size={15} /> No coding needed</span></div>

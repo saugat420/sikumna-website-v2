@@ -11,7 +11,7 @@ import SiteHeader from "./components/SiteHeader";
 import ProgramDirectory from "./components/ProgramDirectory";
 
 const events = [
-  { title: "AI Marketing Masterclass", description: "Understand how AI can support practical marketing work and a freelance career—even as a beginner.", date: "Free live masterclass", time: "Online", image: "/content/live-events/ai-marketing-masterclass.webp", href: "https://ai.sikumna.com/" },
+  { title: "AI Marketing Masterclass", description: "Understand how AI can support practical marketing work and a freelance career—even as a beginner.", date: "20th December", time: "8 PM", image: "/content/live-events/ai-marketing-masterclass.webp", href: "https://ai.sikumna.com/" },
   { title: "English Fluency Workshop", description: "Learn approachable speaking techniques for real conversations, work and everyday confidence.", date: "Free live workshop", time: "Online", image: "/content/live-events/english-fluency-workshop.webp", href: "https://sen.sikumna.com/" },
 ];
 

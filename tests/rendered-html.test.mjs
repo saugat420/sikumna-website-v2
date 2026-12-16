@@ -317,7 +317,7 @@ test("renders and connects the AI Marketing Masterclass registration journey", a
   assert.equal(aliasResponse.headers.get("location"), "/ai-marketing-masterclass/thank-you");
   const [landing, thanks] = await Promise.all([landingResponse.text(), thanksResponse.text()]);
   assert.match(landing, /Learn AI Marketing From Scratch/);
-  assert.match(landing, /14th Dec at 8 PM/);
+  assert.match(landing, /20th December at 8 PM/);
   assert.match(landing, /What you’ll learn in the masterclass/);
   assert.match(landing, /Keep the human strategy/);
   assert.match(landing, /saugat-basnet\.jpg/);

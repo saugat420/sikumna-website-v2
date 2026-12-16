@@ -77,7 +77,7 @@ export const aiMarketingEvent: EventLandingData = {
   ],
   reserveTitle: "Reserve your free seat",
   reserveDescription: "Seats are limited. Reserve your spot now and receive the joining details by email.",
-  date: "Sat, 24 May 2025", time: "7:00 PM NPT", duration: "90 Minutes", platform: "Zoom", language: "Nepali + English",
+  date: "20th December", time: "8 PM", duration: "90 Minutes", platform: "Zoom", language: "Nepali + English",
   faqs: [
     { question: "Is this masterclass really free?", answer: "Yes. The live AI Marketing Masterclass is completely free, but registration is required because seats are limited." },
     { question: "Do I need any prior marketing experience?", answer: "No. The session starts with the fundamentals and is suitable for complete beginners." },
